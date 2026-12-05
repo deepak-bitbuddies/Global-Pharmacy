@@ -271,8 +271,10 @@ export function ExpenseTrackerPage() {
                 : HANDOVER_TYPES.has(entry.type)
                   ? entry.recipient
                   : null
+            // The table keeps cells on one line by default, so a long description would otherwise
+            // stretch this column to its full length — let just this cell wrap within a fixed width.
             return (
-              <div className="flex flex-col">
+              <div className="flex max-w-xs min-w-40 flex-col break-words whitespace-normal">
                 {detail && <span>{detail}</span>}
                 {entry.description && <span className="text-xs text-muted-foreground">{entry.description}</span>}
                 {entry.status === ExpenseStatus.Rejected && entry.rejectionReason && <span className="text-xs text-danger">{t("rejectedReasonPrefix")}: {entry.rejectionReason}</span>}
