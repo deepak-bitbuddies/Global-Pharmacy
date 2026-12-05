@@ -6,7 +6,7 @@ import { logger } from "../logger/logger.js"
 
 const sql = postgres(env.DATABASE_URL, {
   max: 10,
-  idle_timeout: 20,
+  idle_timeout: env.DB_POOL_IDLE_TIMEOUT_SECONDS,
   connect_timeout: 10,
   prepare: false,
 })

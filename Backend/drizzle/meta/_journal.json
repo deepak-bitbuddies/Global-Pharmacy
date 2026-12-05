@@ -120,6 +120,13 @@
       "when": 1796143747892,
       "tag": "0016_indents_and_search_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796484350071,
+      "tag": "0017_sales_lines_item_index",
+      "breakpoints": true
     }
   ]
 }

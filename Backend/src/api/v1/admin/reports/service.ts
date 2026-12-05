@@ -43,6 +43,8 @@ import {
   getBranchSales,
   getDailyCollection,
   getDaySalesDetail,
+  countExpiring,
+  countNonMovingItems,
   getExpiryReport,
   getGrossProfitByItem,
   getItemWiseSales,
@@ -333,13 +335,15 @@ export async function daySalesDetail(filters: ReportFilters, pagination: CursorP
 }
 
 export async function dashboardSummary(filters: ReportFilters): Promise<DashboardSummaryDto> {
-  const [sales, totalPurchase, stockValue, salesByPartyGroup, expiry, nonMoving] = await Promise.all([
+  // The near-expiry / non-moving tiles only show a count, so ask the database for the count rather
+  // than fetching every row (thousands each) across the network just to measure the array.
+  const [sales, totalPurchase, stockValue, salesByPartyGroup, nearExpiryCount, nonMovingCount] = await Promise.all([
     getBranchSales(filters),
     getTotalPurchaseValue(filters),
     getTotalStockValue(filters),
     getSalesByPartyGroup(filters),
-    getExpiryReport(filters, 30),
-    getNonMovingItems(filters),
+    countExpiring(filters, 30),
+    countNonMovingItems(filters),
   ])
 
   const collectionByMode = { [SalesCollectionMode.Cash]: 0, [SalesCollectionMode.PaytmOnline]: 0, [SalesCollectionMode.CreditDue]: 0 }
@@ -352,8 +356,8 @@ export async function dashboardSummary(filters: ReportFilters): Promise<Dashboar
     cashCollection: collectionByMode[SalesCollectionMode.Cash],
     paytmOnlineCollection: collectionByMode[SalesCollectionMode.PaytmOnline],
     creditDueCollection: collectionByMode[SalesCollectionMode.CreditDue],
-    nearExpiryCount: expiry.length,
-    nonMovingCount: nonMoving.length,
+    nearExpiryCount,
+    nonMovingCount,
   }
 }
 

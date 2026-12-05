@@ -1,0 +1,1 @@
+CREATE INDEX "sales_lines_item_idx" ON "sales_lines" USING btree ("item_id");

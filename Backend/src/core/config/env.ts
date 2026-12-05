@@ -20,6 +20,11 @@ const envSchema = z.object({
   HOST: z.string().default("0.0.0.0"),
 
   DATABASE_URL: z.url("DATABASE_URL must be a valid PostgreSQL connection URL"),
+  // How long an unused pooled DB connection stays open. Opening a fresh one to the remote database
+  // costs ~2.7 s (TLS + auth over several round trips), so a short timeout made the first click after
+  // any pause pay that again — 20 s used to be the value. Five minutes keeps normal use on warm
+  // connections while still releasing them when the app is genuinely idle.
+  DB_POOL_IDLE_TIMEOUT_SECONDS: z.coerce.number().int().positive().default(300),
   JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters"),
   JWT_EXPIRES_IN: z.string().default("7d"),
   // Symmetric key a super_admin's "reveal branch password" screen decrypts with — separate from

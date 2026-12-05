@@ -164,6 +164,8 @@ export const salesLines = pgTable(
   (table) => [
     index("sales_lines_branch_date_idx").on(table.branchId, table.reportDateFrom, table.reportDateTo),
     index("sales_lines_party_group_idx").on(table.partyGroup),
+    // "Has this item ever sold?" — the non-moving stock checks look sales up by item.
+    index("sales_lines_item_idx").on(table.itemId),
   ],
 )
 
