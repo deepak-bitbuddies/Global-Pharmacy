@@ -6,6 +6,7 @@ import {
   CalendarCheckIcon,
   ChartBarIcon,
   ChartLineUpIcon,
+  ClipboardTextIcon,
   HouseIcon,
   PackageIcon,
   ReceiptIcon,
@@ -52,7 +53,10 @@ export const navGroups: NavGroup[] = [
   },
   {
     headingKey: "operations",
-    items: [{ labelKey: "expenseTracker", href: "/expenses", icon: ReceiptIcon }],
+    items: [
+      { labelKey: "expenseTracker", href: "/expenses", icon: ReceiptIcon },
+      { labelKey: "indents", href: "/indents", icon: ClipboardTextIcon },
+    ],
   },
   {
     headingKey: "analysis",

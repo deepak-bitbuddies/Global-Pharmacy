@@ -36,7 +36,8 @@
     "toggleTheme": "थीम बदलें",
     "language": "भाषा",
     "openSidebar": "साइडबार खोलें",
-    "closeSidebar": "साइडबार बंद करें"
+    "closeSidebar": "साइडबार बंद करें",
+    "indents": "इंडेंट"
   },
   "Login": {
     "title": "साइन इन",
@@ -560,5 +561,89 @@
     "delete": "हटाएं",
     "batchDeleted": "आयात बैच हटाया गया",
     "batchDeleteFailed": "इस आयात बैच को हटाया नहीं जा सका"
+  },
+  "Indents": {
+    "title": "इंडेंट",
+    "descriptionOperator": "अपनी शाखा के लिए आइटम माँगें। सुपर एडमिन हर माँग देखकर ऑर्डर देंगे।",
+    "descriptionSupervisor": "सभी शाखाओं की आइटम माँगें, तुलना के लिए पिछली खरीद से वेंडर कीमतों के साथ।",
+    "newIndent": "नया इंडेंट",
+    "newIndentTitle": "ऑर्डर दें",
+    "newIndentDescription": "आइटम खोजें, मात्रा डालें और जोड़ें। हर ज़रूरी आइटम के लिए दोहराएँ, फिर इंडेंट सबमिट करें।",
+    "status": {
+      "submitted": "सबमिट किया गया",
+      "ordered": "ऑर्डर हो गया",
+      "cancelled": "रद्द"
+    },
+    "list": {
+      "indentNo": "इंडेंट नं.",
+      "submittedOn": "सबमिट तारीख़",
+      "items": "आइटम",
+      "totalQty": "कुल मात्रा",
+      "requestedBy": "माँगने वाले",
+      "status": "स्थिति",
+      "view": "देखें",
+      "allBranches": "सभी शाखाएँ",
+      "allStatuses": "सभी स्थितियाँ",
+      "emptyOperator": "अभी कोई इंडेंट नहीं — आइटम माँगने के लिए \"नया इंडेंट\" दबाएँ।",
+      "emptySupervisor": "अभी तक कोई इंडेंट सबमिट नहीं हुआ है।"
+    },
+    "detail": {
+      "description": "{branch} का इंडेंट",
+      "back": "वापस",
+      "status": "स्थिति",
+      "requestedBy": "माँगने वाले",
+      "submittedOn": "सबमिट तारीख़",
+      "orderedOn": "ऑर्डर तारीख़",
+      "cancelledOn": "रद्द तारीख़",
+      "items": "आइटम",
+      "totalQty": "कुल मात्रा",
+      "note": "नोट",
+      "orderQty": "ऑर्डर मात्रा",
+      "stockAtRequest": "माँग के समय स्टॉक",
+      "vendorHint": "वेंडरों की तुलना के लिए आइटम खोलें। कीमतें सभी शाखाओं की पिछली खरीद से हैं — सबसे अच्छी कीमत सबसे ऊपर है।",
+      "vendorCount": "{count, plural, one {# वेंडर} other {# वेंडर}}",
+      "noVendorHistory": "खरीद का कोई रिकॉर्ड नहीं",
+      "markOrdered": "ऑर्डर हो गया मार्क करें",
+      "markOrderedTitle": "इस इंडेंट को ऑर्डर हो गया मार्क करें?",
+      "markOrderedDescription": "वेंडर को ऑर्डर देने के बाद यह करें। शाखा को यह ऑर्डर हो गया दिखेगा।",
+      "markedOrdered": "इंडेंट ऑर्डर हो गया मार्क हुआ",
+      "cancel": "इंडेंट रद्द करें",
+      "cancelTitle": "यह इंडेंट रद्द करें?",
+      "cancelDescription": "माँग वापस ले ली जाएगी और दोबारा नहीं खुलेगी।",
+      "cancelled": "इंडेंट रद्द हो गया",
+      "actionFailed": "कुछ गड़बड़ हुई — कृपया फिर से कोशिश करें",
+      "notFoundTitle": "इंडेंट नहीं मिला",
+      "notFoundDescription": "यह हटाया गया हो सकता है, या किसी दूसरी शाखा का है।"
+    },
+    "vendors": {
+      "vendor": "वेंडर",
+      "latestRate": "ताज़ा रेट",
+      "scheme": "स्कीम",
+      "effectiveRate": "असल रेट",
+      "lastBought": "आख़िरी खरीद",
+      "purchases": "खरीद",
+      "lowestRate": "सबसे कम रेट",
+      "averageRate": "औसत रेट",
+      "branches": "शाखाएँ",
+      "bestPrice": "सबसे अच्छी कीमत",
+      "noHistory": "किसी शाखा ने यह आइटम अभी तक नहीं खरीदा, इसलिए तुलना के लिए वेंडर कीमतें नहीं हैं।"
+    },
+    "add": {
+      "item": "आइटम",
+      "searchPlaceholder": "आइटम का नाम खोजें",
+      "qty": "मात्रा",
+      "stock": "स्टॉक",
+      "addButton": "जोड़ें",
+      "currentStockHint": "आपकी शाखा में मौजूदा स्टॉक: {stock} {unit}",
+      "emptyList": "अभी कोई आइटम नहीं जोड़ा — ऊपर आइटम खोजें, मात्रा डालें और जोड़ें दबाएँ।",
+      "qtyFor": "{item} की मात्रा",
+      "remove": "{item} हटाएँ",
+      "updated": "{item} पहले से सूची में था — मात्रा अपडेट हुई",
+      "note": "नोट (वैकल्पिक)",
+      "notePlaceholder": "सुपर एडमिन के लिए कोई जानकारी",
+      "submit": "{count, plural, =0 {इंडेंट सबमिट करें} one {इंडेंट सबमिट करें (# आइटम)} other {इंडेंट सबमिट करें (# आइटम)}}",
+      "submitted": "{indentNo} सबमिट हो गया",
+      "submitFailed": "इंडेंट सबमिट नहीं हो सका"
+    }
   }
 }

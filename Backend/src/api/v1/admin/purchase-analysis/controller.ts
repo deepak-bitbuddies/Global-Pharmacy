@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 
 import { sendSuccess } from "../../../../shared/helpers/http-response.js"
+import { paginationMeta } from "../../../../shared/helpers/pagination-meta.js"
 import { validateSchema } from "../../../../shared/validators/validate-schema.js"
 import { ValidationError } from "../../../../shared/errors/index.js"
 import { createPurchaseAnalysisExportSchema, idParamSchema, purchaseAnalysisQuerySchema } from "./schema.js"
@@ -21,10 +22,6 @@ import {
   purchaseAnalysisSummary,
   purchaseAnalysisTypes,
 } from "./service.js"
-
-function paginationMeta(page: { hasNextPage: boolean; nextCursor: string | null; total: number }, pageSize: number) {
-  return { nextCursor: page.nextCursor, hasNextPage: page.hasNextPage, total: page.total, totalPages: Math.ceil(page.total / pageSize) }
-}
 
 export async function purchaseAnalysisLinesHandler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const { cursor, pageSize, ...filters } = validateSchema(purchaseAnalysisQuerySchema, request.query)

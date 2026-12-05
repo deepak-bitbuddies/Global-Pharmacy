@@ -36,7 +36,8 @@
     "toggleTheme": "Toggle theme",
     "language": "Language",
     "openSidebar": "Open sidebar",
-    "closeSidebar": "Close sidebar"
+    "closeSidebar": "Close sidebar",
+    "indents": "Indents"
   },
   "Login": {
     "title": "Sign in",
@@ -560,5 +561,89 @@
     "delete": "Delete",
     "batchDeleted": "Import batch deleted",
     "batchDeleteFailed": "Could not delete this import batch"
+  },
+  "Indents": {
+    "title": "Indents",
+    "descriptionOperator": "Request items for your branch. The super admin reviews each request and places the order.",
+    "descriptionSupervisor": "Item requests from every branch, with vendor prices from past purchases to compare.",
+    "newIndent": "New Indent",
+    "newIndentTitle": "Place Order",
+    "newIndentDescription": "Search for an item, enter the quantity and add it. Repeat for each item you need, then submit the indent.",
+    "status": {
+      "submitted": "Submitted",
+      "ordered": "Ordered",
+      "cancelled": "Cancelled"
+    },
+    "list": {
+      "indentNo": "Indent No.",
+      "submittedOn": "Submitted on",
+      "items": "Items",
+      "totalQty": "Total qty",
+      "requestedBy": "Requested by",
+      "status": "Status",
+      "view": "View",
+      "allBranches": "All branches",
+      "allStatuses": "All statuses",
+      "emptyOperator": "No indents yet — use \"New Indent\" to request items.",
+      "emptySupervisor": "No indents have been submitted yet."
+    },
+    "detail": {
+      "description": "Indent from {branch}",
+      "back": "Back",
+      "status": "Status",
+      "requestedBy": "Requested by",
+      "submittedOn": "Submitted on",
+      "orderedOn": "Ordered on",
+      "cancelledOn": "Cancelled on",
+      "items": "Items",
+      "totalQty": "Total qty",
+      "note": "Note",
+      "orderQty": "Order qty",
+      "stockAtRequest": "Stock when requested",
+      "vendorHint": "Open an item to compare vendors. Prices come from all branches' past purchases — the best price is listed first.",
+      "vendorCount": "{count, plural, one {# vendor} other {# vendors}}",
+      "noVendorHistory": "No purchase history",
+      "markOrdered": "Mark as Ordered",
+      "markOrderedTitle": "Mark this indent as ordered?",
+      "markOrderedDescription": "Do this after you have placed the order with the vendor. The branch will see it as Ordered.",
+      "markedOrdered": "Indent marked as ordered",
+      "cancel": "Cancel Indent",
+      "cancelTitle": "Cancel this indent?",
+      "cancelDescription": "The request will be withdrawn and can't be reopened.",
+      "cancelled": "Indent cancelled",
+      "actionFailed": "Something went wrong — please try again",
+      "notFoundTitle": "Indent not found",
+      "notFoundDescription": "It may have been removed, or it belongs to another branch."
+    },
+    "vendors": {
+      "vendor": "Vendor",
+      "latestRate": "Latest rate",
+      "scheme": "Scheme",
+      "effectiveRate": "Effective rate",
+      "lastBought": "Last bought",
+      "purchases": "Purchases",
+      "lowestRate": "Lowest rate",
+      "averageRate": "Avg. rate",
+      "branches": "Branches",
+      "bestPrice": "Best price",
+      "noHistory": "No branch has bought this item yet, so there are no vendor prices to compare."
+    },
+    "add": {
+      "item": "Item",
+      "searchPlaceholder": "Search item by name",
+      "qty": "Quantity",
+      "stock": "Stock",
+      "addButton": "Add",
+      "currentStockHint": "Current stock at your branch: {stock} {unit}",
+      "emptyList": "No items added yet — search for an item above, enter the quantity and press Add.",
+      "qtyFor": "Quantity for {item}",
+      "remove": "Remove {item}",
+      "updated": "{item} was already in the list — quantity updated",
+      "note": "Note (optional)",
+      "notePlaceholder": "Anything the super admin should know",
+      "submit": "{count, plural, =0 {Submit Indent} one {Submit Indent (# item)} other {Submit Indent (# items)}}",
+      "submitted": "{indentNo} submitted",
+      "submitFailed": "Could not submit the indent"
+    }
   }
 }

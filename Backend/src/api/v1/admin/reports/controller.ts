@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 
 import { sendSuccess } from "../../../../shared/helpers/http-response.js"
+import { paginationMeta } from "../../../../shared/helpers/pagination-meta.js"
 import { scopeToUserBranch, scopeToUserBranchList } from "../../../../shared/helpers/scope-to-user-branch.js"
 import { validateSchema } from "../../../../shared/validators/validate-schema.js"
 import { SystemRoleCode } from "../../../../shared/enums/index.js"
@@ -51,11 +52,6 @@ import {
   topStockItemsByValue,
   zeroOrderAlerts,
 } from "./service.js"
-
-/** Builds the `meta` envelope for a cursor-paginated response — "Page X of Y" is derived client-side from `totalPages`, this just needs to report the totals and the seek state. */
-function paginationMeta(page: { hasNextPage: boolean; nextCursor: string | null; total: number }, pageSize: number) {
-  return { nextCursor: page.nextCursor, hasNextPage: page.hasNextPage, total: page.total, totalPages: Math.ceil(page.total / pageSize) }
-}
 
 export async function branchesHandler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const branches = await listBranches()

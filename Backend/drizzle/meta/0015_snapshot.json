@@ -66,6 +66,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        },
+        "password_encrypted": {
+          "name": "password_encrypted",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -344,8 +350,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "bank_acct_no": {
-          "name": "bank_acct_no",
+        "branch_name": {
+          "name": "branch_name",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -511,6 +517,21 @@
           "columns": [
             {
               "expression": "import_batch_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "purchase_analysis_lines_branch_idx": {
+          "name": "purchase_analysis_lines_branch_idx",
+          "columns": [
+            {
+              "expression": "branch_name",
               "isExpression": false,
               "asc": true,
               "nulls": "last"

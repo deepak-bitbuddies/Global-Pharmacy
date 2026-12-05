@@ -17,7 +17,7 @@ import {
 // react-aria-components is the primitive layer HeroUI's Autocomplete/ListBox are built on — HeroUI
 // doesn't re-export virtualization itself, so this is the sanctioned place to reach for it directly
 // (this file IS the wrapper boundary), rather than rendering every option as a DOM node up front.
-import { ListLayout, Virtualizer } from "react-aria-components";
+import { ListBoxLoadMoreItem, ListLayout, Virtualizer } from "react-aria-components";
 
 import { CustomSize } from "@/lib/types";
 import { ReactNode, useMemo } from "react";
@@ -87,6 +87,18 @@ export type CustomAutoCompleteProps<T> = {
   showClearButton?: boolean;
   /** Overrides the trigger box's className entirely (border/background/rounding) — e.g. a crisper, thinner-bordered look for toolbar filters. Defaults to the standard form-field trigger style. */
   triggerClassName?: string;
+  /**
+   * Lazy loading: called when the user scrolls near the bottom of the list and `hasMore` is true.
+   * Pair with server-side search (`inputValue`/`onInputChange`) and `disableLocalFilter` for lists
+   * too large to load up front.
+   */
+  onLoadMore?: () => void;
+  /** Whether another page exists for `onLoadMore` to fetch. */
+  hasMore?: boolean;
+  /** Shows the spinner row at the bottom while the next page is loading. */
+  isLoadingMore?: boolean;
+  /** Skip the built-in "contains" filtering of `itemsData` — for when the server already filtered the results by the typed text (it may match on fields that aren't displayed). */
+  disableLocalFilter?: boolean;
 };
 
 /**
@@ -171,10 +183,23 @@ export function CustomAutoComplete<T>({
   // (typing into the search field) forces a relayout — same "stale virtualized collection" failure
   // mode `CustomTable` hit with its own column virtualization.
   const itemsCount = props.itemsData?.length ?? props.sectionsData?.reduce((sum, [, items]) => sum + items.length, 0) ?? 0
+  // A lazily loaded list grows as the user scrolls, so remounting on every count change (above)
+  // would throw them back to the top after each page — it keeps one stable virtualizer instead.
+  const virtualizerKey = props.onLoadMore ? "lazy" : itemsCount
+
+  // Rendered inside the list after the last item: React Aria fires `onLoadMore` when this row
+  // scrolls into view, and shows its children (the spinner) while `isLoading`.
+  const loadMoreRow = props.onLoadMore ? (
+    <ListBoxLoadMoreItem onLoadMore={props.hasMore ? props.onLoadMore : undefined} isLoading={props.isLoadingMore}>
+      <div className="flex justify-center py-2">
+        <CustomSpinner size={CustomSize.sm} />
+      </div>
+    </ListBoxLoadMoreItem>
+  ) : null
 
   const renderSections = () => {
     return (
-      <Virtualizer key={itemsCount} layout={ListLayout} layoutOptions={{ estimatedRowSize: 40, headingSize: 32, gap: 2 }}>
+      <Virtualizer key={virtualizerKey} layout={ListLayout} layoutOptions={{ estimatedRowSize: 40, headingSize: 32, gap: 2, loaderSize: 40 }}>
         <ListBox
           renderEmptyState={() => <CustomEmptyState title="No results found" />}
         >
@@ -221,7 +246,7 @@ export function CustomAutoComplete<T>({
 
   const renderItems = () => {
     return (
-      <Virtualizer key={itemsCount} layout={ListLayout} layoutOptions={{ estimatedRowSize: 40, gap: 2 }}>
+      <Virtualizer key={virtualizerKey} layout={ListLayout} layoutOptions={{ estimatedRowSize: 40, gap: 2, loaderSize: 40 }}>
         <ListBox
           renderEmptyState={() => <CustomEmptyState title="No results found" />}
         >
@@ -254,6 +279,7 @@ export function CustomAutoComplete<T>({
               <ListBox.ItemIndicator />
             </ListBox.Item>
           ))}
+          {loadMoreRow}
         </ListBox>
       </Virtualizer>
     );
@@ -266,7 +292,15 @@ export function CustomAutoComplete<T>({
     return sValue;
   }, [props.value, props.idKey]);
 
-  const selectedKey = isMultiSelect ? selectedKeyArray : selectedKeyArray[0];
+  // A controlled single-select with an empty `value` must pass `null` ("nothing selected"), not
+  // `undefined` — React Aria reads `undefined` as "uncontrolled" and keeps showing the last pick, so
+  // a caller clearing its selection (e.g. after adding the picked item somewhere) would see no effect.
+  // Callers that never pass `value` stay uncontrolled exactly as before.
+  const selectedKey = isMultiSelect
+    ? selectedKeyArray
+    : props.value === undefined
+      ? undefined
+      : (selectedKeyArray[0] ?? null);
 
   const onRemoveTags = (keys: Set<React.Key>) => {
     if (!props.value) return;
@@ -396,7 +430,7 @@ export function CustomAutoComplete<T>({
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter
-          filter={contains}
+          filter={props.disableLocalFilter ? undefined : contains}
           inputValue={props.inputValue}
           onInputChange={props.onInputChange}
         >

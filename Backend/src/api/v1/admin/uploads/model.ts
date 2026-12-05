@@ -8,6 +8,7 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core"
+import { sql } from "drizzle-orm"
 
 export const branches = pgTable("branches", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -45,7 +46,14 @@ export const items = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [index("items_normalized_name_idx").on(table.normalizedName)],
+  (table) => [
+    index("items_normalized_name_idx").on(table.normalizedName),
+    // Trigram indexes make the Purchase Sheet's "contains" search (`ILIKE '%term%'`) an index
+    // lookup instead of a scan over the whole item master. Needs the pg_trgm extension (created in
+    // the same migration).
+    index("items_normalized_name_trgm_idx").using("gin", sql`${table.normalizedName} gin_trgm_ops`),
+    index("items_code_trgm_idx").using("gin", sql`${table.code} gin_trgm_ops`),
+  ],
 )
 
 export type ItemDocument = typeof items.$inferSelect
@@ -190,6 +198,8 @@ export const purchaseLines = pgTable(
   },
   (table) => [
     index("purchase_lines_branch_date_idx").on(table.branchId, table.reportDateFrom, table.reportDateTo),
+    // Vendor price comparison looks up every purchase of an indent's items across all branches.
+    index("purchase_lines_item_idx").on(table.itemId),
   ],
 )
 
